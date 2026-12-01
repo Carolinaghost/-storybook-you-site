@@ -190,3 +190,81 @@ details p { margin-top: 8px; font-size: 14px; line-height: 1.45; }
 .totals .row { display: flex; justify-content: space-between; }
 .totals .total { font-weight: 800; font-size: 18px; border-top: 2px solid var(--ink); padding-top: 8px; margin-top: 2px; }
 .error { color: #B42318; font-size: 13px; font-weight: 700; }
+
+/* ==========================================================================
+   DESKTOP LAYOUT (added 30 Nov)
+   Mobile stays exactly as before. From 960px wide the homepage becomes a
+   full-width page; the order flow (create.html) becomes a wider centred card.
+   No HTML changes needed.
+   ========================================================================== */
+@media (min-width: 960px) {
+  body:has(.hero-title) { background: var(--cream); }
+
+  /* ---------- Homepage (index.html) ---------- */
+  .app:has(.hero-title) {
+    max-width: none; margin: 0; border-radius: 0; box-shadow: none; min-height: 100vh;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 560px) minmax(0, 520px) minmax(0, 1fr);
+    column-gap: 56px; align-content: start;
+  }
+  .app:has(.hero-title) > * { grid-column: 2 / 4; }
+  .app:has(.hero-title) > .promo-bar { grid-column: 1 / -1; font-size: 14px; }
+  .app:has(.hero-title) > .site-header { padding: 22px 0; }
+  .app:has(.hero-title) > .site-header img { height: 42px; }
+
+  /* Hero: text left, before/after right */
+  .app > section.pad:has(.hero-title) { grid-column: 2; align-self: center; padding: 40px 0 !important; gap: 22px !important; }
+  .hero-title { font-size: 60px; }
+  .app > section.pad:has(.hero-title) > p { font-size: 20px !important; max-width: 520px; }
+  .app > section.pad:has(.hero-title) .btn-primary { max-width: 420px; }
+  .app > section.pad:has(.hero-title) .trust-row { justify-content: flex-start; max-width: 420px; justify-content: center; }
+  .app > section.pad:has(.before-after) { grid-column: 3; align-self: center; padding: 40px 0 !important; }
+  .before-after { padding: 20px; gap: 16px; box-shadow: 12px 12px 0 var(--coral); }
+  .before-after figcaption { font-size: 13px; }
+
+  /* Sections: centred, no side padding (the grid gives the margins) */
+  .app:has(.hero-title) > .section { padding: 72px 0 0; gap: 18px; }
+  .app:has(.hero-title) h2 { font-size: 40px; }
+
+  /* 3 steps in a row */
+  .section:has(> .step) { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .section:has(> .step) > h2 { grid-column: 1 / -1; }
+  .step { padding: 20px; }
+
+  /* Theme strip → 5 x 2 grid */
+  .app:has(.hero-title) > section:has(.theme-strip) { padding-top: 72px !important; }
+  .app:has(.hero-title) > section:has(.theme-strip) > h2 { padding: 0; }
+  .theme-strip { display: grid; grid-template-columns: repeat(5, 1fr); overflow: visible; padding: 0; }
+  .theme-chip { width: auto; }
+  .theme-art { height: 120px; }
+
+  /* Sample pages: 4 in a row */
+  .gallery { grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .section:has(.gallery) > .btn-primary { max-width: 420px; align-self: center; }
+
+  /* Prices: 4 cards in a row */
+  #prices { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; align-items: stretch; }
+  #prices > h2, #prices > p, #prices > .btn-link { grid-column: 1 / -1; }
+  #prices > .btn-link { justify-self: start; }
+  #prices .price-card { flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 14px; padding: 22px; }
+  #prices .price-card.featured > div { flex-direction: column; align-items: flex-start !important; }
+  #prices .price, #prices .price-sub { text-align: left; }
+
+  /* FAQ: two columns */
+  .section:has(> details) { display: grid; grid-template-columns: 1fr 1fr; align-items: start; }
+  .section:has(> details) > h2 { grid-column: 1 / -1; }
+
+  /* Final CTA band */
+  .app:has(.hero-title) > .cta-band { margin: 80px 0 0; padding: 48px; text-align: center; align-items: center; }
+  .cta-band .btn-white { width: 100%; max-width: 420px; }
+  .app:has(.hero-title) > .site-footer { padding: 32px 0 48px; text-align: center; }
+
+  /* ---------- Order flow (create.html) + thank-you.html ---------- */
+  .app:not(:has(.hero-title)) { max-width: 760px; margin: 32px auto; }
+  .screen { min-height: 760px; }
+  .theme-grid { grid-template-columns: repeat(5, 1fr); }
+  .theme-card { font-size: 15px; }
+  .theme-card .theme-art { height: 96px; }
+  .family-slots { grid-template-columns: repeat(5, 1fr); }
+  .pages { justify-content: center; }
+}
