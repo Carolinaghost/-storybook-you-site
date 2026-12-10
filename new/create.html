@@ -176,7 +176,7 @@ fbq('track', 'PageView');
   <div class="pad" style="padding-top:10px;display:flex;flex-direction:column;gap:12px">
     <h2 style="font-size:24px;margin:6px 0 2px">Unlock all 15 pages</h2>
     <div id="productList"><!-- filled by create.js from CONFIG.PRODUCTS --></div>
-    <p class="note" id="shipNote">Arrives in 12–14 business days (US). For Christmas, order by <b>Dec 4</b>.</p>
+    <p class="note" id="shipNote">Arrives in 12–14 business days (US).<span data-season-before=" For Christmas, order by &lt;b&gt;Dec 4&lt;/b&gt;." data-season-after=" Too late for Christmas &ndash; the printable PDF arrives by email in minutes."> For Christmas, order by <b>Dec 4</b>.</span></p>
     <button type="button" class="btn-primary" id="toOrder" style="margin-top:6px">Continue</button>
     <button type="button" class="btn-dark" id="addBook" style="min-height:52px">+ Add a book for another child</button>
     <p class="tiny" style="margin-top:-4px;text-align:center">Pay for all of them together. Printed copies ship in one box, shipping charged once.</p>
@@ -254,6 +254,7 @@ fbq('track', 'PageView');
 
 </div>
 
+<script src="js/season.js"></script>
 <script src="js/config.js"></script>
 <script src="js/common.js"></script>
 <script src="js/tracking.js"></script>

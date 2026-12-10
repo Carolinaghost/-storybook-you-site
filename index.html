@@ -94,8 +94,8 @@ fbq('track', 'PageView');
 <body>
 <div class="app">
 
-  <!-- =============== TOP BAR (seasonal – remove after Dec 4) =============== -->
-  <div class="promo-bar">Christmas: order printed copies by Dec 4</div>
+  <!-- =============== TOP BAR (seasonal; text set by /new/js/season.js) =============== -->
+  <div class="promo-bar" data-season-hide data-season-before="Christmas: order printed copies by Dec 4" data-season-after="Christmas: printable PDF emailed in about 10 minutes &ndash; still in time">Christmas: order printed copies by Dec 4</div>
 
   <header class="site-header">
     <a href="index.html" aria-label="Crayonauts home" style="padding:0"><img src="/new/images/crayonauts-logo.svg" alt="Crayonauts"></a>
@@ -176,7 +176,7 @@ fbq('track', 'PageView');
     <div class="card price-card"><div><strong>Family printable PDF</strong><span class="tiny">Up to 5 people, one photo each. Arrives by email, print at home</span></div><div><div class="price">$25</div><div class="price-sub">PDF</div></div></div>
     <div class="card price-card"><div><strong>Printed family book</strong><span class="tiny">Printed and mailed (US)</span></div><div><div class="price">$34.95</div><div class="price-sub">$25 + $9.95 shipping</div></div></div>
     <a class="btn-link" href="/new/create.html?mode=family" data-keep-creator>Make a family book</a>
-    <p class="tiny">Printed copies arrive in 12–14 business days. For Christmas, order printed by Dec 4.</p>
+    <p class="tiny">Printed copies arrive in 12–14 business days.<span data-season-before=" For Christmas, order printed by Dec 4." data-season-after=" For Christmas, choose the printable PDF &ndash; it arrives by email in minutes."> For Christmas, order printed by Dec 4.</span></p>
   </section>
 
   <!-- =============== FAQ =============== -->
@@ -186,7 +186,7 @@ fbq('track', 'PageView');
     <details class="card"><summary>Do I need an account?</summary><p>No account and no subscription. Pay once for the book.</p></details>
     <details class="card"><summary>How are the pages made?</summary><p>Our AI draws each black-and-white page from your photo, so your kid really looks like your kid. Then the coloring is up to them.</p></details>
     <details class="card"><summary>What if I don't love it?</summary><p>Don't love it? Email us within 14 days and we'll redraw your book once, free.</p></details>
-    <details class="card"><summary>When does my book arrive?</summary><p>The PDF arrives by email a few minutes after you order. Printed books arrive in 12–14 business days in the US. Order printed by Dec 4 for Christmas.</p></details>
+    <details class="card"><summary>When does my book arrive?</summary><p>The PDF arrives by email a few minutes after you order. Printed books arrive in 12–14 business days in the US.<span data-season-before=" Order printed by Dec 4 for Christmas." data-season-after=" For Christmas, choose the printable PDF."> Order printed by Dec 4 for Christmas.</span></p></details>
   </section>
 
   <!-- =============== FINAL CTA =============== -->
@@ -202,6 +202,7 @@ fbq('track', 'PageView');
   </footer>
 </div>
 
+<script src="/new/js/season.js"></script>
 <script src="/new/js/config.js"></script>
 <script src="/new/js/common.js"></script>
 <script src="/new/js/tracking.js"></script>
